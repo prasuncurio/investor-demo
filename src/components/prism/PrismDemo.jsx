@@ -4,6 +4,7 @@ import NavigationBar from '@/components/NavigationBar';
 import PatientChart from './PatientChart';
 import BlindSpot from './BlindSpot';
 import HerTrajectory from './HerTrajectory';
+import PatientsLikeHer from './PatientsLikeHer';
 
 export default function PrismDemo() {
   const navigate = useNavigate();
@@ -30,6 +31,7 @@ export default function PrismDemo() {
       case 3:
         return <HerTrajectory onGoToScreen={handleGoToScreen} />;
       case 4:
+        return <PatientsLikeHer onGoToScreen={handleGoToScreen} />;
       case 5:
         return (
           <div className="flex items-center justify-center min-h-[60vh] text-muted-foreground">

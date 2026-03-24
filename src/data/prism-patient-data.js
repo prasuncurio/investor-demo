@@ -173,6 +173,122 @@ export const screen3Data = {
   },
 };
 
+export const screen4Data = {
+  care_cadence: {
+    trajectory_group: "Delayed Responder (T2, N=2,174)",
+    interventions: [
+      {
+        name: "Statin at Index",
+        pct_by_3mo: null,
+        pct_by_6mo: null,
+        pct_by_12mo: null,
+        pct_at_index: 78,
+        median_time: null,
+        patient_status: "On atorvastatin 20mg since April 2025",
+        patient_gap: false,
+      },
+      {
+        name: "Statin Intensification",
+        pct_by_3mo: 18,
+        pct_by_6mo: 35,
+        pct_by_12mo: 52,
+        pct_at_index: null,
+        median_time: 8.2,
+        patient_status: "No dose adjustment at 8 months",
+        patient_gap: true,
+      },
+      {
+        name: "Non-Statin Lipid Agent (Ezetimibe/PCSK9i)",
+        pct_by_3mo: 3,
+        pct_by_6mo: 8,
+        pct_by_12mo: 18,
+        pct_at_index: null,
+        median_time: 14.5,
+        patient_status: "Not prescribed",
+        patient_gap: false,
+      },
+      {
+        name: "Lipid Panel Recheck",
+        pct_by_3mo: 42,
+        pct_by_6mo: 68,
+        pct_by_12mo: 84,
+        pct_at_index: null,
+        median_time: 4.2,
+        patient_status: "Last lipid panel 4 months ago",
+        patient_gap: false,
+      },
+      {
+        name: "Cardiology Referral",
+        pct_by_3mo: 6,
+        pct_by_6mo: 14,
+        pct_by_12mo: 22,
+        pct_at_index: null,
+        median_time: null,
+        patient_status: "No referral",
+        patient_gap: false,
+      },
+      {
+        name: "Nutrition/Lifestyle Referral",
+        pct_by_3mo: 8,
+        pct_by_6mo: 15,
+        pct_by_12mo: 24,
+        pct_at_index: null,
+        median_time: null,
+        patient_status: "No referral",
+        patient_gap: false,
+      },
+    ],
+  },
+  milestones: {
+    targets: [
+      {
+        name: "LDL < 130 mg/dL",
+        at_3mo: { monitored: 42, at_target: 24 },
+        at_6mo: { monitored: 68, at_target: 45 },
+        at_12mo: { monitored: 84, at_target: 68 },
+        at_24mo: { monitored: 78, at_target: 74 },
+      },
+      {
+        name: "LDL < 100 mg/dL",
+        at_3mo: { monitored: 42, at_target: 8 },
+        at_6mo: { monitored: 68, at_target: 18 },
+        at_12mo: { monitored: 84, at_target: 42 },
+        at_24mo: { monitored: 78, at_target: 55 },
+      },
+      {
+        name: "Total Cholesterol < 200 mg/dL",
+        at_3mo: { monitored: 42, at_target: 32 },
+        at_6mo: { monitored: 68, at_target: 48 },
+        at_12mo: { monitored: 84, at_target: 58 },
+        at_24mo: { monitored: 78, at_target: 65 },
+      },
+      {
+        name: "Triglycerides < 150 mg/dL",
+        at_3mo: { monitored: 38, at_target: 28 },
+        at_6mo: { monitored: 62, at_target: 38 },
+        at_12mo: { monitored: 76, at_target: 48 },
+        at_24mo: { monitored: 72, at_target: 54 },
+      },
+      {
+        name: "HbA1c < 5.7% (if metabolic condition)",
+        at_3mo: { monitored: 28, at_target: 18 },
+        at_6mo: { monitored: 45, at_target: 24 },
+        at_12mo: { monitored: 62, at_target: 32 },
+        at_24mo: { monitored: 58, at_target: 38 },
+      },
+    ],
+    note: "Monitored % = had a lab drawn. At target % = had lab AND met target. Gaps between monitored and 100% represent patients with no lab data at that time point.",
+  },
+  provenance: {
+    cohort_description: "Dyslipidemia, Treated (C10) | Delayed Responder (T2)",
+    cohort_size: 2174,
+    data_source: "Mayo Clinic longitudinal EHR",
+    follow_up: "9+ years (median 7.2 years)",
+    model_performance: "AUC 0.83–0.87",
+    cohort_total: "152,000 women aged 45–55",
+  },
+};
+
 export const screen2Data = {
   risk_comparison: {
     pce: {
