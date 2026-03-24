@@ -1,0 +1,46 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import NavigationBar from '@/components/NavigationBar';
+import PatientChart from './PatientChart';
+
+export default function PrismDemo() {
+  const navigate = useNavigate();
+  const [currentScreen, setCurrentScreen] = useState(1);
+
+  const handleNextScreen = () => {
+    setCurrentScreen((prev) => Math.min(prev + 1, 5));
+  };
+
+  const handleNavigateHome = () => {
+    navigate('/');
+  };
+
+  const renderScreen = () => {
+    switch (currentScreen) {
+      case 1:
+        return <PatientChart onNextScreen={handleNextScreen} />;
+      case 2:
+      case 3:
+      case 4:
+      case 5:
+        return (
+          <div className="flex items-center justify-center min-h-[60vh] text-muted-foreground">
+            Screen {currentScreen} — Coming Soon
+          </div>
+        );
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <NavigationBar
+        demoTitle="PRISM Cardiovascular Risk"
+        showBackButton={true}
+        onBack={handleNavigateHome}
+      />
+      {renderScreen()}
+    </div>
+  );
+}

@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import UseCaseSelector from '@/components/UseCaseSelector';
 import CardiovascularDemo from '@/components/CardiovascularDemo';
 import BreastCancerDemo from '@/components/BreastCancerDemo';
+import PrismDemo from '@/components/prism/PrismDemo';
 
 function App() {
   return (
@@ -15,6 +16,9 @@ function App() {
 
         {/* Breast cancer demo */}
         <Route path="/breast-cancer" element={<BreastCancerDemo />} />
+
+        {/* PRISM demo */}
+        <Route path="/prism" element={<PrismDemo />} />
 
         {/* Catch-all redirect */}
         <Route path="*" element={<Navigate to="/" replace />} />
