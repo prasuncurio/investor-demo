@@ -19,6 +19,7 @@ import {
   Tooltip,
   ResponsiveContainer,
   ReferenceDot,
+  ReferenceLine,
 } from 'recharts';
 
 const stagger = {
@@ -33,29 +34,6 @@ const fadeUp = {
 };
 
 const { risk_comparison, risk_bridge, risk_trajectory } = screen2Data;
-
-function InflectionLabel({ viewBox }) {
-  const { cx, cy } = viewBox;
-  return (
-    <g>
-      <line
-        x1={cx}
-        y1={cy - 12}
-        x2={cx}
-        y2={cy - 40}
-        stroke="currentColor"
-        strokeWidth={1}
-        className="text-muted-foreground"
-        strokeDasharray="3 3"
-      />
-      <foreignObject x={cx - 70} y={cy - 62} width={140} height={24}>
-        <div className="text-[11px] text-center font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 rounded-md px-2 py-0.5">
-          {risk_trajectory.inflection.annotation}
-        </div>
-      </foreignObject>
-    </g>
-  );
-}
 
 export default function BlindSpot({ onNextScreen }) {
   return (
@@ -249,7 +227,7 @@ export default function BlindSpot({ onNextScreen }) {
             <ResponsiveContainer width="100%" height={250}>
               <AreaChart
                 data={risk_trajectory.data_points}
-                margin={{ top: 30, right: 10, left: 0, bottom: 0 }}
+                margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
               >
                 <defs>
                   <linearGradient id="riskGradient" x1="0" y1="0" x2="1" y2="0">
@@ -297,6 +275,20 @@ export default function BlindSpot({ onNextScreen }) {
                   strokeWidth={2.5}
                   fill="url(#riskGradient)"
                 />
+                <ReferenceLine
+                  x={risk_trajectory.inflection.label}
+                  stroke="#f43f5e"
+                  strokeDasharray="3 3"
+                  strokeWidth={1}
+                  label={{
+                    value: risk_trajectory.inflection.annotation,
+                    position: 'top',
+                    fill: '#e11d48',
+                    fontSize: 11,
+                    fontWeight: 500,
+                    offset: 10,
+                  }}
+                />
                 <ReferenceDot
                   x={risk_trajectory.inflection.label}
                   y={6.8}
@@ -304,7 +296,6 @@ export default function BlindSpot({ onNextScreen }) {
                   fill="#f43f5e"
                   stroke="#fff"
                   strokeWidth={2}
-                  label={<InflectionLabel />}
                 />
               </AreaChart>
             </ResponsiveContainer>
