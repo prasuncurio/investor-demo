@@ -289,6 +289,92 @@ export const screen4Data = {
   },
 };
 
+export const screen5Data = {
+  header: {
+    title: "Personalized Cardiovascular Care Plan",
+    patient_name: "Sarah Mitchell",
+    generated_date: "December 18, 2025",
+    grounding: "Informed by trajectory analysis of 2,174 similar patients, AHA/ACC 2018 guidelines, and individual SHAP risk decomposition",
+  },
+
+  urgent_alert: {
+    present: true,
+    severity: "warning",
+    title: "Renal Function Trajectory Concern",
+    message: "eGFR has declined from 82 to 71 mL/min over the past 14 months (rate: -9.4 mL/min/year). If this trajectory continues, Stage 3b CKD (eGFR <45) is projected within 3 years. Recommend nephrology referral, avoid nephrotoxic agents, and recheck renal function in 6-8 weeks.",
+  },
+
+  assessment: "Sarah Mitchell is a 51-year-old woman with surgically induced menopause (age 46) and undertreated dyslipidemia whose cardiovascular risk has accelerated significantly over the past 18 months. Her LDL remains 52% above target (152 vs. goal <100 mg/dL) despite 8 months on moderate-intensity statin therapy, and her blood pressure is trending upward at 138/86 without pharmacological management. Among 2,174 patients on a similar clinical trajectory, those who received treatment intensification at this stage were more than twice as likely to achieve lipid targets (68% vs. 31%) and had substantially lower 5-year event rates (2.1% vs. 4.8%). Her concurrent prediabetic trend (HbA1c 5.9%, fasting glucose 108) in the context of prior gestational diabetes places her at high risk for metabolic progression during the perimenopause transition.",
+
+  recommendations: [
+    {
+      priority: 1,
+      title: "Intensify Statin Therapy",
+      action: "Increase atorvastatin from 20mg to 40mg daily, OR switch to rosuvastatin 20mg daily if tolerability is a concern.",
+      rationale: "LDL 152 mg/dL after 8 months on moderate-intensity statin indicates insufficient response. LDL trajectory shows a 37% increase over 18 months coinciding with surgical menopause, suggesting estrogen withdrawal is accelerating lipid dysmetabolism. This is the single largest modifiable contributor to her elevated risk (+1.9% SHAP contribution from LDL trajectory).",
+      peer_evidence: "Among patients in her trajectory group, 52% had statin intensification by 12 months. Those who did: 42% achieved LDL <100 at 12 months vs. 14% of those who did not.",
+      target: "LDL < 100 mg/dL",
+      timeline: "Recheck lipid panel in 8-12 weeks post-adjustment",
+      escalation: "If LDL remains >130 at 12-week recheck, add ezetimibe 10mg daily. If LDL remains >100 on combination therapy, consider PCSK9 inhibitor referral.",
+    },
+    {
+      priority: 2,
+      title: "Initiate Antihypertensive Therapy",
+      action: "Start amlodipine 5mg daily. Alternative: lisinopril 10mg daily (preferred if microalbuminuria present given renal trajectory).",
+      rationale: "Blood pressure 138/86 mmHg and trending upward over 18 months with no pharmacological management. Untreated hypertension contributes +1.1% to her PRISM risk score. Given her eGFR trajectory (declining at 9.4 mL/min/year), an ACE inhibitor may offer renoprotective benefit.",
+      peer_evidence: "34% of patients in her phenotype are on antihypertensive therapy. Among those with similar BP trajectory who initiated therapy at this stage, 72% achieved BP <130/80 within 6 months.",
+      target: "BP < 130/80 mmHg",
+      timeline: "Recheck BP in 4 weeks. If not at target, titrate or add second agent.",
+      escalation: "If BP remains >140/90 after 8 weeks on monotherapy, add second agent from complementary class.",
+    },
+    {
+      priority: 3,
+      title: "Metabolic Surveillance and Prevention",
+      action: "Order HbA1c and fasting glucose in 3 months. Order fasting lipid panel to include lipoprotein(a) if not previously measured. Consider metformin 500mg daily if HbA1c crosses 6.0%.",
+      rationale: "HbA1c 5.9% with history of gestational diabetes (2004) places her at 60% lifetime risk of developing type 2 diabetes. Perimenopause accelerates insulin resistance through declining estrogen and shifting fat distribution. Gestational diabetes history contributes +1.8% to her PRISM risk score - a factor invisible to standard calculators.",
+      peer_evidence: "Among patients in her phenotype with HbA1c in the 5.7-6.0% range, 38% progressed to frank diabetes within 24 months without intervention. 33% of her phenotype peers are on metformin.",
+      target: "HbA1c < 5.7%",
+      timeline: "Recheck metabolic panel in 3 months",
+      escalation: "If HbA1c >= 6.0% or fasting glucose >= 110 on recheck, initiate metformin and refer to endocrinology.",
+    },
+    {
+      priority: 4,
+      title: "Renal Function Monitoring",
+      action: "Recheck BMP with eGFR in 6-8 weeks. Order urine albumin-to-creatinine ratio (UACR). Refer to nephrology if eGFR declines further or UACR is elevated.",
+      rationale: "eGFR declined from 82 to 71 mL/min over 14 months. This rate of decline (-9.4 mL/min/year) exceeds the normal age-related decline (~1 mL/min/year) by nearly 10x. Early detection and intervention can slow progression.",
+      peer_evidence: "This rate of decline was detected from longitudinal trajectory analysis. Standard EHR alerts would not flag eGFR of 71 as concerning in isolation - it is the trajectory that reveals the risk.",
+      target: "Stabilize eGFR decline to < 3 mL/min/year",
+      timeline: "Recheck in 6-8 weeks, nephrology referral if continued decline",
+      escalation: "If eGFR < 60 on recheck or UACR > 30 mg/g, urgent nephrology referral. Avoid NSAIDs. Adjust statin choice if needed for renal dosing.",
+    },
+    {
+      priority: 5,
+      title: "Lifestyle Optimization",
+      action: "Referral to registered dietitian for Mediterranean dietary pattern counseling. Exercise prescription: 150 minutes/week moderate-intensity aerobic activity plus 2 sessions/week resistance training.",
+      rationale: "BMI 28.3 with rising metabolic markers suggests lifestyle intervention can meaningfully complement pharmacotherapy. Mediterranean dietary pattern has demonstrated 30% CVD event reduction in women with her risk profile. Resistance training improves insulin sensitivity and counteracts perimenopause-related sarcopenia.",
+      peer_evidence: "24% of patients in her trajectory group were referred to nutrition services by 12 months.",
+      target: "BMI < 27, sustained physical activity",
+      timeline: "Nutrition referral within 2 weeks. Exercise goals assessed at next visit.",
+      escalation: "If BMI continues to rise or metabolic markers worsen despite lifestyle changes, consider GLP-1 receptor agonist for weight and metabolic benefit.",
+    },
+  ],
+
+  monitoring: [
+    { timeframe: "4 weeks", action: "Blood pressure recheck", reason: "Assess response to new antihypertensive" },
+    { timeframe: "6-8 weeks", action: "BMP with eGFR, urine albumin-to-creatinine ratio", reason: "Monitor renal trajectory, assess for albuminuria" },
+    { timeframe: "8-12 weeks", action: "Fasting lipid panel", reason: "Assess response to statin intensification" },
+    { timeframe: "3 months", action: "HbA1c, fasting glucose", reason: "Metabolic progression surveillance" },
+    { timeframe: "6 months", action: "Comprehensive reassessment - full labs, BP, weight, PRISM risk rescore", reason: "Evaluate trajectory response to interventions" },
+    { timeframe: "12 months", action: "Full panel + PRISM trajectory update", reason: "Annual risk reassessment with updated trajectory analysis" },
+  ],
+
+  ehr_note: "ASSESSMENT:\nSarah Mitchell is a 51-year-old perimenopausal woman (surgical menopause age 46) with undertreated dyslipidemia, mild uncontrolled hypertension, prediabetes in the setting of prior gestational diabetes, and declining renal function. Curio PRISM cardiovascular risk assessment: 12.5% 5-year risk (High Risk), compared to PCE estimate of 5.4% (Borderline). The discrepancy is driven by risk factors not captured by standard calculators: surgical menopause, gestational diabetes history, LDL trajectory despite statin therapy, and untreated hypertension.\n\nRisk has accelerated over the past 18 months, coinciding with surgical menopause and progressive lipid/metabolic changes.\n\nAmong 2,174 patients with matching clinical phenotype and trajectory pattern (Mayo Clinic longitudinal dataset), those who received treatment intensification at this stage had 68% LDL target achievement at 12 months vs. 31% without intensification, and 5-year MACE rates of 2.1% vs. 4.8%.\n\nPLAN:\n1. Increase atorvastatin to 40mg daily. Target LDL <100. Recheck lipids in 8-12 weeks.\n2. Start amlodipine 5mg daily for hypertension. Target BP <130/80. Recheck in 4 weeks.\n3. Recheck HbA1c and fasting glucose in 3 months. Consider metformin if HbA1c >= 6.0%.\n4. Recheck BMP with eGFR in 6-8 weeks. Order UACR. Nephrology referral if continued decline.\n5. Nutrition referral for Mediterranean dietary pattern. Exercise prescription: 150 min/week aerobic + 2x/week resistance.\n\nRationale: Treatment plan informed by individual SHAP risk decomposition, AHA/ACC 2018 cholesterol management guidelines, and trajectory-matched peer cohort evidence from 2,174 similar patients.",
+
+  patient_summary: "Dear Sarah,\n\nAfter a thorough review of your health records and risk assessment, I want to share some important findings and a plan to protect your heart health.\n\nYour cardiovascular risk is higher than standard screening tools suggest. Our advanced assessment found that your risk is about 12.5% over the next 5 years - which puts you in a higher risk category than the standard calculator indicated (5.4%). This is because standard tools miss several important factors in your case: the impact of your early surgical menopause, your history of gestational diabetes, the trend in your cholesterol levels, and your blood pressure.\n\nThe good news: we can see exactly what is driving your risk, and we have a clear plan to address each factor. Among thousands of women in a similar situation, those who took the steps we are recommending saw their cholesterol reach healthy levels more than twice as often, and their heart event risk dropped significantly.\n\nHere is what we recommend:\n\n1. Increase your cholesterol medication (atorvastatin) from 20mg to 40mg daily. We will recheck your cholesterol in about 2-3 months.\n\n2. Start a blood pressure medication (amlodipine 5mg). Your blood pressure has been creeping up and treating it now can make a meaningful difference.\n\n3. Monitor your blood sugar more closely given your gestational diabetes history. We will recheck in 3 months.\n\n4. Check your kidney function again in 6-8 weeks. We noticed a gradual change that we want to keep a close eye on.\n\n5. Meet with a dietitian about the Mediterranean diet, which has strong evidence for heart protection. Aim for 150 minutes of moderate exercise per week.\n\nPlease don't hesitate to reach out with any questions. These changes, taken together, can significantly improve your long-term health trajectory.\n\nBest regards,\nDr. Rebecca Torres",
+
+  evidence_brief: "CURIO PRISM EVIDENCE BRIEF\nPatient: Sarah Mitchell | Date: December 18, 2025\n\nRisk Assessment:\n- PRISM 5-year CV risk: 12.5% (High Risk)\n- PCE 5-year CV risk: 5.4% (Borderline)\n- Model AUC: 0.83-0.87 (22-28% improvement over PCE)\n\nKey Risk Drivers (SHAP decomposition):\n1. Surgical menopause at age 46: +2.3%\n2. LDL trajectory (+37% over 18mo): +1.9%\n3. Gestational diabetes history: +1.8%\n4. Untreated hypertension: +1.1%\n\nPeer Cohort Evidence:\n- Phenotype: Dyslipidemia, Treated (C10, N=5,763)\n- Trajectory: Delayed Responder (T2, N=2,174)\n- Intervention escalation at this stage: 68% target achievement at 12mo, 2.1% 5yr MACE\n- No escalation: 31% target achievement, 4.8% 5yr MACE\n\nData Source: Mayo Clinic longitudinal EHR, 152,000 women aged 45-55, 9+ year follow-up\n\nGuideline Alignment: AHA/ACC 2018 Blood Cholesterol Management, ACC/AHA 2017 Hypertension\n\nNote: Peer cohort outcomes are observational. PRISM identifies risk patterns and care gaps; clinical judgment remains essential for treatment decisions.",
+};
+
 export const screen2Data = {
   risk_comparison: {
     pce: {

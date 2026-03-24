@@ -5,6 +5,7 @@ import PatientChart from './PatientChart';
 import BlindSpot from './BlindSpot';
 import HerTrajectory from './HerTrajectory';
 import PatientsLikeHer from './PatientsLikeHer';
+import ThePlan from './ThePlan';
 
 export default function PrismDemo() {
   const navigate = useNavigate();
@@ -33,11 +34,7 @@ export default function PrismDemo() {
       case 4:
         return <PatientsLikeHer onGoToScreen={handleGoToScreen} />;
       case 5:
-        return (
-          <div className="flex items-center justify-center min-h-[60vh] text-muted-foreground">
-            Screen {currentScreen} — Coming Soon
-          </div>
-        );
+        return <ThePlan onGoToScreen={handleGoToScreen} />;
       default:
         return null;
     }
