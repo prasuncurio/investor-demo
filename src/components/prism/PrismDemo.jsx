@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import NavigationBar from '@/components/NavigationBar';
 import PatientChart from './PatientChart';
+import BlindSpot from './BlindSpot';
 
 export default function PrismDemo() {
   const navigate = useNavigate();
@@ -20,6 +21,7 @@ export default function PrismDemo() {
       case 1:
         return <PatientChart onNextScreen={handleNextScreen} />;
       case 2:
+        return <BlindSpot onNextScreen={handleNextScreen} />;
       case 3:
       case 4:
       case 5:

@@ -39,3 +39,89 @@ export const screen1Data = {
     { test: "hsCRP", value: 3.8, unit: "mg/L", date: "Nov 2025", ref_low: 0, ref_high: 3.0, flag: "high" },
   ],
 };
+
+export const screen2Data = {
+  risk_comparison: {
+    pce: {
+      score: 5.4,
+      category: "Borderline",
+      inputs_used: "Age, sex, race, total cholesterol, HDL, systolic BP, BP treatment, diabetes, smoking",
+    },
+    prism: {
+      score: 12.5,
+      category: "High Risk",
+    },
+    population_baseline: 2.2,
+    population_baseline_label: "Average 5-year risk for women 45-55",
+    n_missed_factors: 4,
+    summary: "Standard calculators miss 4 risk factors driving this patient's cardiovascular risk.",
+  },
+
+  risk_bridge: {
+    pce_visible_factors: [
+      { name: "Age (51)", shap: 0.6 },
+      { name: "Total Cholesterol (228)", shap: 0.9 },
+      { name: "HDL (48)", shap: 0.5 },
+      { name: "Systolic BP (138)", shap: 0.7 },
+      { name: "No BP Treatment", shap: 0.3 },
+      { name: "Diabetes History", shap: 0.2 },
+    ],
+    pce_invisible_factors: [
+      {
+        name: "Surgical Menopause at Age 46",
+        value: "Yes - bilateral oophorectomy",
+        shap: 2.3,
+        severity: "critical",
+      },
+      {
+        name: "LDL Trajectory",
+        value: "+37% over 18 months despite statin",
+        shap: 1.9,
+        severity: "critical",
+      },
+      {
+        name: "Gestational Diabetes History",
+        value: "Diagnosed 2004, resolved postpartum",
+        shap: 1.8,
+        severity: "high",
+      },
+      {
+        name: "Untreated Hypertension",
+        value: "BP 138/86, no antihypertensive",
+        shap: 1.1,
+        severity: "high",
+      },
+    ],
+    total_invisible_contribution: 7.1,
+  },
+
+  risk_trajectory: {
+    data_points: [
+      { date: "2020-06", label: "Jun 2020", score: 3.1 },
+      { date: "2020-12", label: "Dec 2020", score: 3.4 },
+      { date: "2021-06", label: "Jun 2021", score: 3.8 },
+      { date: "2021-12", label: "Dec 2021", score: 4.2 },
+      { date: "2022-06", label: "Jun 2022", score: 4.5 },
+      { date: "2022-12", label: "Dec 2022", score: 4.8 },
+      { date: "2023-06", label: "Jun 2023", score: 5.1 },
+      { date: "2023-12", label: "Dec 2023", score: 6.8 },
+      { date: "2024-06", label: "Jun 2024", score: 8.9 },
+      { date: "2024-12", label: "Dec 2024", score: 10.7 },
+      { date: "2025-06", label: "Jun 2025", score: 12.5 },
+    ],
+    inflection: {
+      date: "2023-12",
+      label: "Dec 2023",
+      annotation: "Risk acceleration begins",
+    },
+    events_near_inflection: [
+      "Surgical menopause documented (bilateral oophorectomy, age 46)",
+      "LDL increased: 112 to 152 mg/dL over 18 months",
+      "Blood pressure trending up: 124/78 to 138/86 mmHg",
+      "Atorvastatin 20mg initiated (month 8 of trajectory)",
+      "No antihypertensive medication started",
+      "HbA1c drifting up: 5.6 to 5.9%",
+    ],
+    events_panel_footer: "No automated alert was generated during this period.",
+  },
+};
