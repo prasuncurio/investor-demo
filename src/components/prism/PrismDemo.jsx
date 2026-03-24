@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import NavigationBar from '@/components/NavigationBar';
 import PatientChart from './PatientChart';
@@ -11,16 +11,49 @@ export default function PrismDemo() {
   const navigate = useNavigate();
   const [currentScreen, setCurrentScreen] = useState(1);
 
+  const pushScreenState = useCallback((screen) => {
+    window.history.pushState({ screen }, '', undefined);
+  }, []);
+
   const handleNextScreen = () => {
-    setCurrentScreen((prev) => Math.min(prev + 1, 5));
+    setCurrentScreen((prev) => {
+      const next = Math.min(prev + 1, 5);
+      pushScreenState(next);
+      return next;
+    });
   };
 
   const handleGoToScreen = (screen) => {
-    setCurrentScreen(Math.max(1, Math.min(screen, 5)));
+    const clamped = Math.max(1, Math.min(screen, 5));
+    setCurrentScreen(clamped);
+    pushScreenState(clamped);
   };
 
-  const handleNavigateHome = () => {
-    navigate('/');
+  useEffect(() => {
+    // Replace initial history entry with screen 1 state
+    window.history.replaceState({ screen: 1 }, '', undefined);
+
+    const onPopState = (e) => {
+      if (e.state && typeof e.state.screen === 'number') {
+        setCurrentScreen(e.state.screen);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    });
+  }, [currentScreen]);
+
+  const handleBack = () => {
+    if (currentScreen > 1) {
+      setCurrentScreen((prev) => prev - 1);
+    } else {
+      navigate('/');
+    }
   };
 
   const renderScreen = () => {
@@ -45,7 +78,7 @@ export default function PrismDemo() {
       <NavigationBar
         demoTitle="PRISM Cardiovascular Risk"
         showBackButton={true}
-        onBack={handleNavigateHome}
+        onBack={handleBack}
       />
       {renderScreen()}
     </div>

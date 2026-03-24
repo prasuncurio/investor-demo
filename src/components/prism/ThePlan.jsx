@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Stethoscope,
   AlertTriangle,
@@ -11,6 +11,7 @@ import {
   BookOpen,
   RotateCcw,
   ChevronRight,
+  ChevronDown,
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -82,6 +83,19 @@ const getPriorityColors = (priority) => {
 
 export default function ThePlan({ onGoToScreen }) {
   const [activeDoc, setActiveDoc] = useState(null);
+  const [expandedRecs, setExpandedRecs] = useState(new Set());
+
+  const toggleRec = (priority) => {
+    setExpandedRecs((prev) => {
+      const next = new Set(prev);
+      if (next.has(priority)) {
+        next.delete(priority);
+      } else {
+        next.add(priority);
+      }
+      return next;
+    });
+  };
 
   return (
     <motion.div
@@ -168,50 +182,72 @@ export default function ThePlan({ onGoToScreen }) {
       {/* Priority Recommendations */}
       {recommendations.map((rec) => {
         const colors = getPriorityColors(rec.priority);
+        const isExpanded = expandedRecs.has(rec.priority);
         return (
           <motion.div key={rec.priority} variants={fadeUp}>
             <Card className={`relative overflow-hidden border-2 ${colors.border}`}>
               <div className={`absolute top-0 right-0 w-48 h-48 bg-gradient-to-br ${colors.circleFrom} ${colors.circleTo} ${colors.darkCircleFrom} ${colors.darkCircleTo} rounded-full -translate-y-24 translate-x-24`} />
               <div className={`absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-br ${colors.circleFromSm} ${colors.circleToSm} ${colors.darkCircleFromSm} ${colors.darkCircleToSm} rounded-full translate-y-16 -translate-x-16`} />
-              <CardHeader>
+              <CardHeader
+                className="cursor-pointer select-none"
+                onClick={() => toggleRec(rec.priority)}
+              >
                 <CardTitle className="flex items-center gap-2 text-lg relative">
                   <div className={`w-7 h-7 rounded-lg bg-gradient-to-br ${colors.badge} text-white text-sm font-bold flex items-center justify-center shadow-sm`}>
                     {rec.priority}
                   </div>
-                  {rec.title}
+                  <span className="flex-1">{rec.title}</span>
+                  <motion.div
+                    animate={{ rotate: isExpanded ? 180 : 0 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <ChevronDown className="w-5 h-5 text-muted-foreground" />
+                  </motion.div>
                 </CardTitle>
+                <p className="text-sm text-muted-foreground mt-1 relative">{rec.action}</p>
               </CardHeader>
-              <CardContent className="relative space-y-4">
-                <p className="text-sm font-medium">{rec.action}</p>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {rec.rationale}
-                </p>
+              <AnimatePresence initial={false}>
+                {isExpanded && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: 'easeInOut' }}
+                    className="overflow-hidden"
+                  >
+                    <CardContent className="relative space-y-4 pt-0">
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {rec.rationale}
+                      </p>
 
-                {/* Peer Evidence Callout */}
-                <div className="flex items-start gap-2 p-3 rounded-lg bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800">
-                  <Users className="w-4 h-4 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" />
-                  <p className="text-xs text-blue-700 dark:text-blue-300">
-                    {rec.peer_evidence}
-                  </p>
-                </div>
+                      {/* Peer Evidence Callout */}
+                      <div className="flex items-start gap-2 p-3 rounded-lg bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800">
+                        <Users className="w-4 h-4 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" />
+                        <p className="text-xs text-blue-700 dark:text-blue-300">
+                          {rec.peer_evidence}
+                        </p>
+                      </div>
 
-                {/* Target + Timeline */}
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="p-3 rounded-lg bg-muted/50">
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider">Target</p>
-                    <p className="text-sm font-semibold font-mono mt-1">{rec.target}</p>
-                  </div>
-                  <div className="p-3 rounded-lg bg-muted/50">
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider">Timeline</p>
-                    <p className="text-sm font-semibold font-mono mt-1">{rec.timeline}</p>
-                  </div>
-                </div>
+                      {/* Target + Timeline */}
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="p-3 rounded-lg bg-muted/50">
+                          <p className="text-xs text-muted-foreground uppercase tracking-wider">Target</p>
+                          <p className="text-sm font-semibold font-mono mt-1">{rec.target}</p>
+                        </div>
+                        <div className="p-3 rounded-lg bg-muted/50">
+                          <p className="text-xs text-muted-foreground uppercase tracking-wider">Timeline</p>
+                          <p className="text-sm font-semibold font-mono mt-1">{rec.timeline}</p>
+                        </div>
+                      </div>
 
-                {/* Escalation */}
-                <p className="text-xs text-muted-foreground italic leading-relaxed">
-                  {rec.escalation}
-                </p>
-              </CardContent>
+                      {/* Escalation */}
+                      <p className="text-xs text-muted-foreground italic leading-relaxed">
+                        {rec.escalation}
+                      </p>
+                    </CardContent>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </Card>
           </motion.div>
         );
