@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import NavigationBar from '@/components/NavigationBar';
 import PatientChart from './PatientChart';
 import BlindSpot from './BlindSpot';
+import HerTrajectory from './HerTrajectory';
 
 export default function PrismDemo() {
   const navigate = useNavigate();
@@ -10,6 +11,10 @@ export default function PrismDemo() {
 
   const handleNextScreen = () => {
     setCurrentScreen((prev) => Math.min(prev + 1, 5));
+  };
+
+  const handleGoToScreen = (screen) => {
+    setCurrentScreen(Math.max(1, Math.min(screen, 5)));
   };
 
   const handleNavigateHome = () => {
@@ -23,6 +28,7 @@ export default function PrismDemo() {
       case 2:
         return <BlindSpot onNextScreen={handleNextScreen} />;
       case 3:
+        return <HerTrajectory onGoToScreen={handleGoToScreen} />;
       case 4:
       case 5:
         return (

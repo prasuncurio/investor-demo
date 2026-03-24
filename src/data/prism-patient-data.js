@@ -40,6 +40,139 @@ export const screen1Data = {
   ],
 };
 
+export const screen3Data = {
+  patient_timeline: {
+    time_range: { start: "2020-01", end: "2025-12" },
+    diagnoses: [
+      { name: "Dyslipidemia", date: "2022-03" },
+      { name: "Obesity, Class I", date: "2023-01" },
+      { name: "Surgical Menopause", date: "2023-09" },
+      { name: "Mild Hypertension", date: "2024-06" },
+      { name: "Prediabetes (HbA1c 5.9)", date: "2025-08" },
+    ],
+    medications: [
+      { drug: "Calcium + Vitamin D", start: "2024-01", end: null },
+      { drug: "Atorvastatin 20mg", start: "2025-04", end: null },
+    ],
+    lab_trend: {
+      test_name: "LDL Cholesterol",
+      unit: "mg/dL",
+      values: [
+        { date: "2020-06", value: 98 },
+        { date: "2021-01", value: 105 },
+        { date: "2021-08", value: 108 },
+        { date: "2022-03", value: 118 },
+        { date: "2022-10", value: 125 },
+        { date: "2023-05", value: 112 },
+        { date: "2023-11", value: 128 },
+        { date: "2024-04", value: 141 },
+        { date: "2024-10", value: 155 },
+        { date: "2025-04", value: 162 },
+        { date: "2025-11", value: 152 },
+      ],
+      target_line: { value: 100, label: "LDL Target (<100)" },
+    },
+    risk_curve: [
+      { date: "2020-06", score: 3.1 },
+      { date: "2020-12", score: 3.4 },
+      { date: "2021-06", score: 3.8 },
+      { date: "2021-12", score: 4.2 },
+      { date: "2022-06", score: 4.5 },
+      { date: "2022-12", score: 4.8 },
+      { date: "2023-06", score: 5.1 },
+      { date: "2023-12", score: 6.8 },
+      { date: "2024-06", score: 8.9 },
+      { date: "2024-12", score: 10.7 },
+      { date: "2025-06", score: 12.5 },
+    ],
+  },
+
+  phenotype: {
+    level1: {
+      id: "C10",
+      name: "Dyslipidemia, Treated",
+      description:
+        "Patients defined by elevated lipid burden, active statin therapy, and moderate metabolic comorbidity. Risk driven primarily by lipid trajectories and hormonal-metabolic interactions.",
+      cohort_size: 5763,
+      mace_rate_5yr: 3.2,
+      population_avg_5yr: 2.2,
+      key_features: [
+        "Elevated LDL/Total Cholesterol",
+        "Active statin use",
+        "Moderate metabolic burden",
+        "Menopause as risk accelerator",
+      ],
+    },
+    level2: {
+      id: "T2",
+      name: "Delayed Responder",
+      description:
+        "Patients who show initial moderate-intensity treatment with slow escalation. Typically remain on starting statin dose for 6-12 months before adjustment. Respond positively when treatment is eventually intensified.",
+      cohort_size: 2174,
+      mace_rate_5yr: 3.8,
+      differentiator:
+        "Longer time to treatment escalation than other trajectory groups, but strong response when escalation occurs. 2x longer gap before intervention vs. 'Early Escalator' group.",
+      other_trajectories: [
+        {
+          name: "Early Escalator",
+          size: 666,
+          mace_rate: 4.2,
+          description: "Rapid treatment escalation within 3 months",
+        },
+        {
+          name: "Monitor-Heavy",
+          size: 2317,
+          mace_rate: 2.8,
+          description: "Frequent lab monitoring, conservative treatment",
+        },
+        {
+          name: "Under-the-Radar",
+          size: 533,
+          mace_rate: 5.1,
+          description: "Minimal follow-up, gaps in monitoring",
+        },
+        {
+          name: "Complex Multi-Med",
+          size: 73,
+          mace_rate: 9.0,
+          description: "Multiple medication classes, high comorbidity",
+        },
+      ],
+    },
+  },
+
+  fork: {
+    current_position:
+      "8 months on Atorvastatin 20mg. LDL 152 mg/dL, still above target. No dose adjustment or additional agent.",
+    path_a: {
+      label: "Intervention Escalated at This Stage",
+      description:
+        "Patients in this trajectory who received statin dose increase, statin switch, or addition of ezetimibe within the next 3 months",
+      n_patients: 847,
+      outcomes: {
+        target_achieved_12mo: { value: 68, target: "LDL < 130 mg/dL" },
+        target_achieved_strict_12mo: { value: 42, target: "LDL < 100 mg/dL" },
+        mace_rate_5yr: 2.1,
+      },
+    },
+    path_b: {
+      label: "Current Management Continued",
+      description:
+        "Patients in this trajectory with no treatment change in the subsequent 6 months",
+      n_patients: 1327,
+      outcomes: {
+        target_achieved_12mo: { value: 31, target: "LDL < 130 mg/dL" },
+        target_achieved_strict_12mo: { value: 14, target: "LDL < 100 mg/dL" },
+        mace_rate_5yr: 4.8,
+      },
+    },
+    evidence_statement:
+      "Based on observed outcomes among 2,174 patients with matching phenotype and trajectory pattern. Mayo Clinic longitudinal dataset, 9+ year follow-up. These are observational outcomes, not causal estimates.",
+    key_message:
+      "Among patients in the same trajectory, those who received treatment intensification at this stage were more than twice as likely to achieve lipid targets and had significantly lower 5-year event rates.",
+  },
+};
+
 export const screen2Data = {
   risk_comparison: {
     pce: {
