@@ -257,7 +257,7 @@ function Phase3CarePlan({ reducedMotion, onAllComplete }) {
         className="text-center mb-6"
       >
         <h3 className="text-lg font-semibold text-foreground">
-          Generating Nari AI&trade; Enhanced Care Plan
+          Generating Narii AI&trade; Enhanced Care Plan
         </h3>
       </motion.div>
 
@@ -420,7 +420,7 @@ export default function AnalysisAnimation({ onNextScreen }) {
           <div className="inline-flex items-center gap-2 mb-3">
             <Activity className="w-5 h-5 text-teal-600" />
             <span className="text-sm font-medium text-teal-700 tracking-wider uppercase">
-              Nari AI&trade; Analysis
+              Narii AI&trade; Analysis
             </span>
           </div>
         </motion.div>

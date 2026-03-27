@@ -160,7 +160,7 @@ export default function PatientChart({ onNextScreen }) {
         </Card>
       </motion.div>
 
-      {/* Nari AI Enhanced Risk Score Section */}
+      {/* Narii AI Enhanced Risk Score Section */}
       <motion.div variants={fadeUp}>
         <Card className="relative overflow-hidden border-2 border-rose-200 dark:border-rose-900/50">
           <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-rose-100/40 to-red-100/40 dark:from-rose-900/10 dark:to-red-900/10 rounded-full -translate-y-24 translate-x-24" />
@@ -170,7 +170,7 @@ export default function PatientChart({ onNextScreen }) {
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-rose-500 to-red-600 shadow-md">
                 <TrendingUp className="w-4 h-4 text-white" />
               </div>
-              NARI AI™ ENHANCED RISK SCORE
+              NARII AI™ ENHANCED RISK SCORE
             </CardTitle>
           </CardHeader>
           <CardContent className="relative space-y-6">
@@ -193,7 +193,7 @@ export default function PatientChart({ onNextScreen }) {
                 </div>
               </div>
 
-              {/* Nari AI Score */}
+              {/* Narii AI Score */}
               <div className="p-4 rounded-lg bg-red-50 dark:bg-red-950/20 border-2 border-red-200 dark:border-red-800">
                 <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">{riskScoreData.nari.label}</p>
                 <div className="flex items-baseline gap-2">

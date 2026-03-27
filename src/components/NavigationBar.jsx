@@ -28,7 +28,7 @@ export default function NavigationBar({
             <CurioLogo onClick={handleLogoClick} />
             <div className="hidden sm:flex items-center gap-2 text-white" style={{ height: '32px', marginTop: '14px' }}>
               <span className="text-xl tracking-[0.15em] leading-none uppercase" style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 500 }}>
-                Nari AI™
+                Narii AI™
               </span>
               <span className="text-xl tracking-tight leading-none uppercase" style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 400 }}>
                 Decision Support

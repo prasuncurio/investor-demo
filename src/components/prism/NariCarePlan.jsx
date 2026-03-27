@@ -284,6 +284,23 @@ export default function NariCarePlan({ onGoToScreen }) {
         </motion.div>
       )}
 
+      {/* HRT Contraindication Warning */}
+      <motion.div variants={fadeUp}>
+        <div className="flex items-start gap-3 p-3 rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800">
+          <div className="p-1.5 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 shadow-md flex-shrink-0">
+            <ShieldAlert className="w-4 h-4 text-white" />
+          </div>
+          <div>
+            <p className="text-sm font-semibold text-amber-700 dark:text-amber-300">
+              {hrt_note.title}
+            </p>
+            <p className="text-sm text-amber-700 dark:text-amber-300 mt-1">
+              {hrt_note.message}
+            </p>
+          </div>
+        </div>
+      </motion.div>
+
       {/* Action Plan Towers — 2x2 grid for towers 1-4 */}
       <motion.div variants={fadeUp} className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {towers.slice(0, 4).map((tower) => (
@@ -306,23 +323,6 @@ export default function NariCarePlan({ onGoToScreen }) {
           />
         </motion.div>
       )}
-
-      {/* HRT Clinical Note */}
-      <motion.div variants={fadeUp}>
-        <div className="flex items-start gap-3 p-3 rounded-lg bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800">
-          <div className="p-1.5 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 shadow-md flex-shrink-0">
-            <ShieldAlert className="w-4 h-4 text-white" />
-          </div>
-          <div>
-            <p className="text-sm font-semibold text-amber-700 dark:text-amber-300">
-              {hrt_note.title}
-            </p>
-            <p className="text-sm text-amber-700 dark:text-amber-300 mt-1">
-              {hrt_note.message}
-            </p>
-          </div>
-        </div>
-      </motion.div>
 
       {/* Lifestyle Section */}
       <motion.div variants={fadeUp}>
@@ -522,7 +522,7 @@ export default function NariCarePlan({ onGoToScreen }) {
         <DialogContent className="sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle>Evidence Brief</DialogTitle>
-            <DialogDescription>Nari AI™ risk assessment summary with peer cohort evidence</DialogDescription>
+            <DialogDescription>Narii AI™ risk assessment summary with peer cohort evidence</DialogDescription>
           </DialogHeader>
           <div className="max-h-[60vh] overflow-y-auto rounded-lg bg-muted/50 p-4">
             <pre className="whitespace-pre-wrap font-mono text-sm leading-relaxed">{exports.evidence_brief}</pre>

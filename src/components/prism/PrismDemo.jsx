@@ -76,7 +76,7 @@ export default function PrismDemo() {
   return (
     <div className="min-h-screen bg-background">
       <NavigationBar
-        demoTitle="Nari AI™ Cardiovascular Risk"
+        demoTitle="Narii AI™ Cardiovascular Risk"
         showBackButton={true}
         onBack={handleBack}
       />

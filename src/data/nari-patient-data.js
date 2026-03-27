@@ -1,4 +1,4 @@
-// Static data for Nari AI™ 4-screen clinical decision support demo
+// Static data for Narii AI™ 4-screen clinical decision support demo
 // Source of truth: docs/clinical-decision-prompt.md + docs/nari-demo-spec.md
 // Patient 3 (NFER_PID 56001251) — 45F, BMI 34.1, Active Smoker, Hysterectomy
 // SHAP values sourced from clinical-decision-prompt.md AI CV risk model (152,184 women)
@@ -65,9 +65,9 @@ export const riskScoreData = {
   nari: {
     score: 18.7,
     category: "High Risk",
-    label: "Nari AI\u2122 Enhanced",
+    label: "Narii AI\u2122 Enhanced",
   },
-  why_difference: "Standard calculators miss treatment trajectory patterns, comorbidity interactions, and longitudinal risk acceleration. Nari AI\u2122 analyzes 2-year clinical trajectories, medication response patterns, and sex-specific phenotype matching across 152,184 women to reveal hidden risk.",
+  why_difference: "Standard calculators miss treatment trajectory patterns, comorbidity interactions, and longitudinal risk acceleration. Narii AI\u2122 analyzes 2-year clinical trajectories, medication response patterns, and sex-specific phenotype matching across 152,184 women to reveal hidden risk.",
 
   // SHAP risk drivers from AI CV risk model (docs/clinical-decision-prompt.md)
   // Combined related factors; SHAP values summed for grouped domains
@@ -213,18 +213,18 @@ export const carePlanData = {
     { timeframe: "3 months", action: "HbA1c, comprehensive metabolic panel", reason: "Diabetes management assessment" },
   ],
   exports: {
-    ehr_note: "ASSESSMENT:\nMaria Santos is a 45-year-old woman with Stage 2 HTN (uncontrolled, 23mo), dyslipidemia (therapeutic inertia, 23mo), new-onset Type 2 diabetes (untreated, 2mo), eGFR 26 (was 85 four months ago), obesity (BMI 34.1), active smoking, and prior hysterectomy.\n\nNari AI\u2122 Enhanced Risk: 18.7% (High Risk) vs. PCE: 5.2% (Borderline).\nTop SHAP drivers: Hypertension disease (-1.08), HTN treatment (-0.45), Lipid metabolism (-0.43), Smoking (-0.33).\nPhenotype: Dyslipidemia, Treated (N=5,763). Temporal: Moderate-Risk B (N=533).\n\nPLAN:\n1. STOP HCTZ. Increase valsartan 80\u2192160mg. Add amlodipine 5mg. Target BP <130/80.\n2. Switch atorvastatin 20mg \u2192 rosuvastatin 20mg. Add ezetimibe 10mg. Target LDL <100.\n3. Prescribe varenicline 1mg BID for smoking cessation.\n4. STAT labs: Cr, K+, urinalysis. URGENT nephrology referral.\n5. Order HbA1c. Start semaglutide 0.25mg. Consider SGLT2i post-nephrology.\n\nBased on analysis of 152,184 women from Mayo Clinic. Peer group (N=533): 67.1% stabilize with aggressive management vs 28.7% progress to higher risk without intervention.",
+    ehr_note: "ASSESSMENT:\nMaria Santos is a 45-year-old woman with Stage 2 HTN (uncontrolled, 23mo), dyslipidemia (therapeutic inertia, 23mo), new-onset Type 2 diabetes (untreated, 2mo), eGFR 26 (was 85 four months ago), obesity (BMI 34.1), active smoking, and prior hysterectomy.\n\nNarii AI\u2122 Enhanced Risk: 18.7% (High Risk) vs. PCE: 5.2% (Borderline).\nTop SHAP drivers: Hypertension disease (-1.08), HTN treatment (-0.45), Lipid metabolism (-0.43), Smoking (-0.33).\nPhenotype: Dyslipidemia, Treated (N=5,763). Temporal: Moderate-Risk B (N=533).\n\nPLAN:\n1. STOP HCTZ. Increase valsartan 80\u2192160mg. Add amlodipine 5mg. Target BP <130/80.\n2. Switch atorvastatin 20mg \u2192 rosuvastatin 20mg. Add ezetimibe 10mg. Target LDL <100.\n3. Prescribe varenicline 1mg BID for smoking cessation.\n4. STAT labs: Cr, K+, urinalysis. URGENT nephrology referral.\n5. Order HbA1c. Start semaglutide 0.25mg. Consider SGLT2i post-nephrology.\n\nBased on analysis of 152,184 women from Mayo Clinic. Peer group (N=533): 67.1% stabilize with aggressive management vs 28.7% progress to higher risk without intervention.",
     patient_summary: "Dear Maria,\n\nAfter a comprehensive review of your health records using our advanced risk assessment, we have identified several important areas that need immediate attention.\n\nYour cardiovascular risk is significantly higher than standard screening suggests \u2014 18.7% compared to the 5.2% standard tools estimate. This is because standard tools miss the rapid changes happening in your kidney function, the interaction between your blood pressure, cholesterol, and diabetes, and the impact of smoking on your overall risk.\n\nWe need to make several medication changes right away and arrange some urgent tests. Your care team will walk you through each step.\n\nBest regards,\nDr. Mark Dente",
-    evidence_brief: "NARI AI\u2122 EVIDENCE BRIEF\nPatient: Maria Santos | Date: January 2026\n\nRisk Assessment:\n- Nari AI\u2122 Enhanced 5-year CV risk: 18.7% (High Risk)\n- PCE 5-year CV risk: 5.2% (Borderline)\n\nTop Risk Drivers (SHAP values from AI model, 152,184 women):\n1. Hypertension (Disease): SHAP -1.08 — BP 157/113, 23mo uncontrolled\n2. Hypertension Treatment: SHAP -0.45 — HCTZ + ARB inadequate\n3. Lipid Metabolism (Disease): SHAP -0.43 — LDL 186, TG 289, HDL 46\n4. Smoking: SHAP -0.33 — Active smoker, 25 months\n5. Lipid Treatment: SHAP -0.24 — Atorvastatin 20mg \u00d7 23mo, LDL still 186\n6. Kidney Function: SHAP -0.04 — eGFR 26 (was 85 four months ago)\n7. Diabetes Treatment: SHAP -0.004 — T2D 2mo, untreated\n\nPhenotype: Dyslipidemia, Treated (N=5,763, 5yr MACE 4.97%)\nTemporal State: Moderate-Risk B, Actively Managed (N=533, MACE 4.7%)\n\nTrajectory Outlook:\n- Without intervention: 28.7% progress to higher risk within 12mo\n- With aggressive management: 67.1% stabilize risk profile",
+    evidence_brief: "NARII AI\u2122 EVIDENCE BRIEF\nPatient: Maria Santos | Date: January 2026\n\nRisk Assessment:\n- Narii AI\u2122 Enhanced 5-year CV risk: 18.7% (High Risk)\n- PCE 5-year CV risk: 5.2% (Borderline)\n\nTop Risk Drivers (SHAP values from AI model, 152,184 women):\n1. Hypertension (Disease): SHAP -1.08 — BP 157/113, 23mo uncontrolled\n2. Hypertension Treatment: SHAP -0.45 — HCTZ + ARB inadequate\n3. Lipid Metabolism (Disease): SHAP -0.43 — LDL 186, TG 289, HDL 46\n4. Smoking: SHAP -0.33 — Active smoker, 25 months\n5. Lipid Treatment: SHAP -0.24 — Atorvastatin 20mg \u00d7 23mo, LDL still 186\n6. Kidney Function: SHAP -0.04 — eGFR 26 (was 85 four months ago)\n7. Diabetes Treatment: SHAP -0.004 — T2D 2mo, untreated\n\nPhenotype: Dyslipidemia, Treated (N=5,763, 5yr MACE 4.97%)\nTemporal State: Moderate-Risk B, Actively Managed (N=533, MACE 4.7%)\n\nTrajectory Outlook:\n- Without intervention: 28.7% progress to higher risk within 12mo\n- With aggressive management: 67.1% stabilize risk profile",
   },
 };
 
-// Screen 3 — Nari AI Enhanced Care Plan (Hero Screen)
+// Screen 3 — Narii AI Enhanced Care Plan (Hero Screen)
 // Full tower schema from docs/nari-demo-spec.md Section 3.2
 // Clinical content from docs/v1-v2-annotation-patient3.md (v2 care plan)
 export const carePlanFullData = {
   header: {
-    title: 'Nari AI™ Enhanced Care Plan',
+    title: 'Narii AI™ Enhanced Care Plan',
     patient_name: 'Maria Santos',
     generated_date: 'January 8, 2026',
     grounding: 'Trajectory-aware care plan grounded in analysis of 2,317 similar women from Mayo Clinic longitudinal dataset. Each recommendation is informed by peer treatment patterns, target achievement rates, and escalation evidence.',
@@ -238,6 +238,28 @@ export const carePlanFullData = {
   },
 
   towers: [
+    {
+      id: 'kidney',
+      domain: 'Kidney Function',
+      icon: 'AlertTriangle',
+      shap_rank: '#6',
+      urgency: 'critical',
+      action_plan: [
+        { action: 'STAT labs TODAY', detail: 'Creatinine, BUN, K+, Bicarb, urinalysis with microalbumin-to-creatinine ratio', highlight: true },
+        { action: 'URGENT nephrology referral TODAY', detail: 'Patient must be seen within days, not weeks', highlight: true },
+        { action: 'Full medication reconciliation', detail: 'Review all medications including OTC — strictly avoid NSAIDs' },
+      ],
+      escalation: [
+        'Already at maximum escalation — depending on STAT lab results (e.g., severe hyperkalemia, uremic symptoms), nephrologist may recommend immediate hospital admission',
+      ],
+      trajectory: 'Lab history shows stable creatinine (0.7–0.9) and reassuring eGFR that increased from 70 to 85 mL/min as of 4 months ago.',
+      current_position: 'eGFR 26.0 mL/min — catastrophic, acute-on-chronic decline over last 4 months. Index creatinine of 0.8 is stale and inconsistent with current eGFR.',
+      gap_analysis: [
+        { gap: 'CRITICAL Diagnostic Gap', detail: 'Precipitous eGFR drop from 85 to 26 is an undefined medical emergency — cause unknown, requires immediate investigation' },
+        { gap: 'Monitoring Gap', detail: 'Creatinine value is >4 months old and does not reflect current renal status' },
+      ],
+      peer_data: 'This level of eGFR decline is atypical in the peer cohort and represents a medical emergency requiring specialist evaluation.',
+    },
     {
       id: 'hypertension',
       domain: 'Hypertension',
@@ -309,28 +331,6 @@ export const carePlanFullData = {
         { gap: 'Management Gap', detail: 'Despite being a top-5 risk driver, no evidence of active management across 6 encounters — missed opportunity at multiple visits' },
       ],
       peer_data: 'Smoking is particularly harmful in women and interacts synergistically with her other risk factors (hypertension, diabetes). Active management is critical.',
-    },
-    {
-      id: 'kidney',
-      domain: 'Kidney Function',
-      icon: 'AlertTriangle',
-      shap_rank: '#6',
-      urgency: 'critical',
-      action_plan: [
-        { action: 'STAT labs TODAY', detail: 'Creatinine, BUN, K+, Bicarb, urinalysis with microalbumin-to-creatinine ratio', highlight: true },
-        { action: 'URGENT nephrology referral TODAY', detail: 'Patient must be seen within days, not weeks', highlight: true },
-        { action: 'Full medication reconciliation', detail: 'Review all medications including OTC — strictly avoid NSAIDs' },
-      ],
-      escalation: [
-        'Already at maximum escalation — depending on STAT lab results (e.g., severe hyperkalemia, uremic symptoms), nephrologist may recommend immediate hospital admission',
-      ],
-      trajectory: 'Lab history shows stable creatinine (0.7–0.9) and reassuring eGFR that increased from 70 to 85 mL/min as of 4 months ago.',
-      current_position: 'eGFR 26.0 mL/min — catastrophic, acute-on-chronic decline over last 4 months. Index creatinine of 0.8 is stale and inconsistent with current eGFR.',
-      gap_analysis: [
-        { gap: 'CRITICAL Diagnostic Gap', detail: 'Precipitous eGFR drop from 85 to 26 is an undefined medical emergency — cause unknown, requires immediate investigation' },
-        { gap: 'Monitoring Gap', detail: 'Creatinine value is >4 months old and does not reflect current renal status' },
-      ],
-      peer_data: 'This level of eGFR decline is atypical in the peer cohort and represents a medical emergency requiring specialist evaluation.',
     },
     {
       id: 'diabetes',
@@ -428,7 +428,7 @@ export const carePlanFullData = {
 
   exports: {
     ehr_note: `ASSESSMENT:
-Maria Santos is a 45-year-old woman with hysterectomy, actively smoking, with severely uncontrolled Stage 2 hypertension (157/113), profound dyslipidemia (LDL 186, Non-HDL 244, TG 289), new Type 2 Diabetes (untreated), and Stage 4 CKD (eGFR 26 — catastrophic decline from 85 in 4 months). Nari AI\u2122 Enhanced Risk Score: 18.7% 5-year risk (High Risk), vs PCE estimate of 5.2% (Borderline).
+Maria Santos is a 45-year-old woman with hysterectomy, actively smoking, with severely uncontrolled Stage 2 hypertension (157/113), profound dyslipidemia (LDL 186, Non-HDL 244, TG 289), new Type 2 Diabetes (untreated), and Stage 4 CKD (eGFR 26 — catastrophic decline from 85 in 4 months). Narii AI\u2122 Enhanced Risk Score: 18.7% 5-year risk (High Risk), vs PCE estimate of 5.2% (Borderline).
 
 CRITICAL FINDING: eGFR trajectory shows decline from 85 to 26 mL/min in 4 months — medical emergency requiring urgent nephrology referral and STAT labs today.
 
@@ -447,7 +447,7 @@ Rationale: Treatment plan informed by trajectory analysis and peer cohort eviden
 
 After a thorough review of your health records and advanced risk assessment, I want to share some important findings and a plan to protect your health.
 
-Our advanced Nari AI\u2122 assessment found that your cardiovascular risk is significantly higher than standard screening tools suggest \u2014 18.7% compared to the 5.2% that standard tools estimate. This is because standard tools miss the rapid changes happening in your kidney function, the interaction between your blood pressure, cholesterol, and diabetes, and the impact of smoking on your overall risk.
+Our advanced Narii AI\u2122 assessment found that your cardiovascular risk is significantly higher than standard screening tools suggest \u2014 18.7% compared to the 5.2% that standard tools estimate. This is because standard tools miss the rapid changes happening in your kidney function, the interaction between your blood pressure, cholesterol, and diabetes, and the impact of smoking on your overall risk.
 
 We need to take action on several fronts right away:
 
@@ -464,11 +464,11 @@ Please don\u2019t hesitate to reach out with questions. Acting now is critical.
 Best regards,
 Dr. Mark Dente`,
 
-    evidence_brief: `NARI AI\u2122 EVIDENCE BRIEF
+    evidence_brief: `NARII AI\u2122 EVIDENCE BRIEF
 Patient: Maria Santos | Date: January 2026
 
 Risk Assessment:
-- Nari AI\u2122 5-year CV risk: 18.7% (High Risk)
+- Narii AI\u2122 5-year CV risk: 18.7% (High Risk)
 - PCE 5-year CV risk: 5.2% (Borderline)
 
 Key Risk Drivers (SHAP decomposition, 152,184 women):
