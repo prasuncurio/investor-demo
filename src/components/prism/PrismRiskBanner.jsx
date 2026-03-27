@@ -23,10 +23,10 @@ export default function PrismRiskBanner({ onClick }) {
           </motion.div>
           <div className="text-left">
             <p className="text-base font-semibold text-teal-800 dark:text-teal-200">
-              PRISM Risk Assessment Available
+              ✦ Generate Nari AI™ Enhanced Care Plan
             </p>
             <p className="text-xs text-teal-600 dark:text-teal-400 mt-0.5">
-              AI-powered cardiovascular risk analysis beyond standard calculators
+              Based on analysis of 2,317 similar women from Mayo Clinic
             </p>
           </div>
         </div>

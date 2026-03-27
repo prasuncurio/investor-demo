@@ -1,9 +1,9 @@
 export default function UserProfile() {
   // Fake user data for demo
   const user = {
-    name: 'Dr. Shailja Dixit',
+    name: 'Dr. Mark Dente',
     role: 'Clinical Decision Specialist',
-    initials: 'SD'
+    initials: 'MD'
   };
 
   return (
