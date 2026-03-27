@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import NavigationBar from '@/components/NavigationBar';
 import PatientChart from './PatientChart';
 import AnalysisAnimation from './AnalysisAnimation';
-import HerTrajectory from './HerTrajectory';
+import NariCarePlan from './NariCarePlan';
 import PatientsLikeHer from './PatientsLikeHer';
 import ThePlan from './ThePlan';
 
@@ -63,7 +63,7 @@ export default function PrismDemo() {
       case 2:
         return <AnalysisAnimation onNextScreen={handleNextScreen} />;
       case 3:
-        return <HerTrajectory onGoToScreen={handleGoToScreen} />;
+        return <NariCarePlan onGoToScreen={handleGoToScreen} />;
       case 4:
         return <PatientsLikeHer onGoToScreen={handleGoToScreen} />;
       case 5:

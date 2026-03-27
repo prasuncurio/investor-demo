@@ -219,6 +219,286 @@ export const carePlanData = {
   },
 };
 
+// Screen 3 — Nari AI Enhanced Care Plan (Hero Screen)
+// Full tower schema from docs/nari-demo-spec.md Section 3.2
+// Clinical content from docs/v1-v2-annotation-patient3.md (v2 care plan)
+export const carePlanFullData = {
+  header: {
+    title: 'Nari AI™ Enhanced Care Plan',
+    patient_name: 'Maria Santos',
+    generated_date: 'January 8, 2026',
+    grounding: 'Trajectory-aware care plan grounded in analysis of 2,317 similar women from Mayo Clinic longitudinal dataset. Each recommendation is informed by peer treatment patterns, target achievement rates, and escalation evidence.',
+  },
+
+  urgent_alert: {
+    present: true,
+    severity: 'critical',
+    title: 'CRITICAL: Kidney Function Emergency',
+    message: 'eGFR crashed from 85 to 26 mL/min in 4 months. This is a catastrophic, acute-on-chronic decline requiring STAT labs and urgent nephrology referral TODAY.',
+  },
+
+  towers: [
+    {
+      id: 'hypertension',
+      domain: 'Hypertension',
+      icon: 'Heart',
+      shap_rank: '#1 & #2',
+      urgency: 'high',
+      action_plan: [
+        { action: 'STOP HCTZ 12.5mg', detail: 'Ineffective at eGFR 26 — thiazides largely useless below eGFR 30', highlight: true },
+        { action: 'Increase valsartan 80→160mg daily', detail: 'ARB is renal-protective; current dose is starting dose, max 320mg/day' },
+        { action: 'Start amlodipine 5mg daily', detail: 'CCB highly effective with ARB, safe in advanced CKD. 7.1% of peers on CCB.' },
+        { action: 'Recheck Cr/K+ in 7–10 days', detail: 'Significant medication changes + severe CKD require urgent monitoring' },
+      ],
+      escalation: [
+        'If BP >140/90 after 2–4 weeks → increase amlodipine to 10mg daily',
+        'If BP still >130/80 after 4 weeks → add loop diuretic or beta-blocker in consultation with Nephrology',
+      ],
+      trajectory: 'Diagnosed 23 months ago. Initial therapy with HCTZ 12.5mg was started at that time. Due to persistent hypertension, valsartan 80mg was added 4 months ago. This history demonstrates therapeutic inertia and inadequate response over a nearly 2-year period.',
+      current_position: 'BP 157/113 mmHg — Stage 2, severely uncontrolled, despite two agents.',
+      gap_analysis: [
+        { gap: 'Control Gap', detail: 'BP 157/113, dangerously elevated and far from ACC/AHA goal of <130/80 mmHg' },
+        { gap: 'Therapeutic Efficacy Gap', detail: 'HCTZ is ineffective at eGFR <30 — contributes to polypharmacy without benefit' },
+        { gap: 'Dosing Gap', detail: 'Valsartan 80mg is starting dose; max is 320mg/day — significant room for up-titration' },
+      ],
+      peer_data: '47.1% of peer group has been on an antihypertensive. Her case represents failure of management, not failure of initiation. The key gap is the lack of timely and effective intensification.',
+    },
+    {
+      id: 'dyslipidemia',
+      domain: 'Dyslipidemia',
+      icon: 'Activity',
+      shap_rank: '#3 & #5',
+      urgency: 'high',
+      action_plan: [
+        { action: 'Switch atorvastatin 20mg → rosuvastatin 20mg', detail: 'High-intensity statin needed after 23 months of suboptimal therapy', highlight: true },
+        { action: 'Add ezetimibe 10mg daily', detail: 'Guideline-directed combination for patients unable to reach goal on statin alone' },
+        { action: 'Recheck lipid panel in 6–8 weeks', detail: 'Assess efficacy of new dual-therapy regimen' },
+      ],
+      escalation: [
+        'If LDL >70 on rosuvastatin 20mg + ezetimibe → increase rosuvastatin to 40mg daily',
+        'If LDL still elevated despite max statin + ezetimibe → referral for PCSK9 inhibitor therapy',
+        'If TG >200 after LDL addressed → consider icosapent ethyl 2g BID (REDUCE-IT trial)',
+      ],
+      trajectory: 'Diagnosed 23 months ago and started on atorvastatin 20mg (moderate-intensity). Over 23 months, LDL has remained severely elevated (range 168–227 mg/dL). No titration of lipid therapy since initiation.',
+      current_position: 'Profoundly abnormal lipid panel: LDL 186, Non-HDL 244, Triglycerides 289 mg/dL.',
+      gap_analysis: [
+        { gap: 'Therapeutic Inertia Gap', detail: 'Suboptimal statin dose for 23 months with no documented intensification despite zero response' },
+        { gap: 'Control Gap', detail: 'LDL 186 is more than double the <100 target (or <70 for high-risk patients)' },
+        { gap: 'Peer Achievement Gap', detail: '35.5% of peers achieved LDL <100 by 12 months; 14.4% achieved <70. Patient has achieved neither.' },
+        { gap: 'Hypertriglyceridemia Gap', detail: 'TG 289 (goal <150). Only 17.4% of peers achieved target.' },
+      ],
+      peer_data: '100% of her peer group has been on a statin; 44.5% currently on one. 35.5% achieved LDL <100 by 12 months. She remains in the higher-risk, lower-achieving segment.',
+    },
+    {
+      id: 'smoking',
+      domain: 'Smoking Cessation',
+      icon: 'Wind',
+      shap_rank: '#4',
+      urgency: 'high',
+      action_plan: [
+        { action: 'Prescribe varenicline 1mg BID', detail: 'Most effective single agent; safe in CKD. 1-week titration schedule.' },
+        { action: 'Referral to quitline / cessation program', detail: 'Behavioral support alongside pharmacotherapy' },
+        { action: 'Follow-up in 2–4 weeks', detail: 'Assess progress, manage side effects, reinforce plan' },
+      ],
+      escalation: [
+        'If unable to quit with varenicline alone → add nicotine patch for combination therapy',
+      ],
+      trajectory: 'Active smoking documented for 25 months across 6 encounters. No cessation medications prescribed and no formal referral made.',
+      current_position: 'Active smoker — a potent, modifiable driver of cardiovascular and renal risk.',
+      gap_analysis: [
+        { gap: 'Management Gap', detail: 'Despite being a top-5 risk driver, no evidence of active management across 6 encounters — missed opportunity at multiple visits' },
+      ],
+      peer_data: 'Smoking is particularly harmful in women and interacts synergistically with her other risk factors (hypertension, diabetes). Active management is critical.',
+    },
+    {
+      id: 'kidney',
+      domain: 'Kidney Function',
+      icon: 'AlertTriangle',
+      shap_rank: '#6',
+      urgency: 'critical',
+      action_plan: [
+        { action: 'STAT labs TODAY', detail: 'Creatinine, BUN, K+, Bicarb, urinalysis with microalbumin-to-creatinine ratio', highlight: true },
+        { action: 'URGENT nephrology referral TODAY', detail: 'Patient must be seen within days, not weeks', highlight: true },
+        { action: 'Full medication reconciliation', detail: 'Review all medications including OTC — strictly avoid NSAIDs' },
+      ],
+      escalation: [
+        'Already at maximum escalation — depending on STAT lab results (e.g., severe hyperkalemia, uremic symptoms), nephrologist may recommend immediate hospital admission',
+      ],
+      trajectory: 'Lab history shows stable creatinine (0.7–0.9) and reassuring eGFR that increased from 70 to 85 mL/min as of 4 months ago.',
+      current_position: 'eGFR 26.0 mL/min — catastrophic, acute-on-chronic decline over last 4 months. Index creatinine of 0.8 is stale and inconsistent with current eGFR.',
+      gap_analysis: [
+        { gap: 'CRITICAL Diagnostic Gap', detail: 'Precipitous eGFR drop from 85 to 26 is an undefined medical emergency — cause unknown, requires immediate investigation' },
+        { gap: 'Monitoring Gap', detail: 'Creatinine value is >4 months old and does not reflect current renal status' },
+      ],
+      peer_data: 'This level of eGFR decline is atypical in the peer cohort and represents a medical emergency requiring specialist evaluation.',
+    },
+    {
+      id: 'diabetes',
+      domain: 'Diabetes Management',
+      icon: 'Droplets',
+      shap_rank: '#7',
+      urgency: 'moderate',
+      action_plan: [
+        { action: 'Order HbA1c today', detail: 'Only HbA1c on record is 7 years old (5.9%). Need current baseline.' },
+        { action: 'Start semaglutide 0.25mg weekly', detail: 'GLP-1 RA provides glycemic control + CV benefit + weight loss; safe at current eGFR' },
+        { action: 'Consider SGLT2i after nephrology clearance', detail: 'Dapagliflozin approved down to eGFR 25 — beneficial for renal protection but needs specialist input given acute kidney injury' },
+        { action: 'Recheck HbA1c in 3 months', detail: 'Assess therapeutic response and adjust' },
+      ],
+      escalation: [
+        'If HbA1c not at goal (<7.0%) in 3 months → add SGLT2 inhibitor (if cleared by nephrology)',
+      ],
+      trajectory: 'Very recent diagnosis, appearing only 2 months before index date. Historical HbA1c from 7 years ago was 5.9%. No diabetes medications have been started.',
+      current_position: 'New diagnosis of T2D, fasting glucose 100 mg/dL, no current treatment.',
+      gap_analysis: [
+        { gap: 'Monitoring Gap', detail: 'Only HbA1c on record is 7 years old — baseline A1c at diagnosis is critical' },
+        { gap: 'Treatment Gap', detail: 'T2D with compelling indications (high ASCVD risk, CKD, obesity) but on zero therapy' },
+        { gap: 'Peer Achievement Gap', detail: '79.9% of peers tested for HbA1c by 12 months; 41% achieve <7%. She has not been tested or treated.' },
+      ],
+      peer_data: '24.2% of peers have ever been on metformin; 12.0% currently. Given her CKD and obesity profile, GLP-1 RA is preferred first-line over metformin.',
+    },
+  ],
+
+  hrt_note: {
+    title: 'HRT Contraindication',
+    message: 'Given active smoking, severely uncontrolled hypertension, and profound dyslipidemia, systemic hormone replacement therapy is absolutely contraindicated due to unacceptably high risk of thromboembolic events and stroke. Important: clarify hysterectomy date and whether oophorectomy was performed — early menopause (<45 years) is a potent ASCVD risk enhancer.',
+  },
+
+  lifestyle: [
+    { item: 'Nutrition', detail: 'Urgent dietitian referral — DASH diet (for HTN) that is carbohydrate-controlled (for T2D/weight) and sodium/potassium/phosphorus-restricted (for Stage 4 CKD).' },
+    { item: 'Physical Activity', detail: '150 minutes/week of moderate-intensity aerobic activity (e.g., brisk walking) as tolerated. Aids BP, glycemic control, and weight management.' },
+    { item: 'Weight Management', detail: 'Target gradual weight reduction with combined dietary and exercise intervention. GLP-1 RA (semaglutide) will also support weight loss.' },
+  ],
+
+  trajectory_outlook: {
+    without_intervention: { percentage: '28.7%', description: 'progress to a higher-risk state within 12 months' },
+    with_intervention: { percentage: '67.1%', description: 'successfully stabilize their risk profile' },
+    context: 'Based on peer group data for "Moderate-Risk B (Actively Managed)" patients (N=519 at 12 months). Acting decisively now is critical to preventing the MACE event that her risk model predicts.',
+  },
+
+  monitoring: [
+    {
+      timeframe: 'Within 24 hours',
+      actions: [
+        'STAT labs: Creatinine, BUN, K+, Bicarb, urinalysis with microalbumin',
+        'Order HbA1c',
+        'Place urgent nephrology referral',
+        'Medication changes: Stop HCTZ, increase valsartan to 160mg, start amlodipine 5mg, switch to rosuvastatin 20mg, start ezetimibe 10mg',
+        'Prescribe varenicline; refer to dietitian and cessation program',
+      ],
+    },
+    {
+      timeframe: '1–2 weeks',
+      actions: [
+        'Recheck creatinine and K+ (monitor ARB intensification effect)',
+        'BP check to assess initial response',
+        'Smoking cessation follow-up',
+      ],
+    },
+    {
+      timeframe: '1–2 months',
+      actions: [
+        'Recheck lipid panel (6–8 weeks) for rosuvastatin/ezetimibe response',
+        'Assess BP control and medication tolerance',
+        'Smoking cessation progress review',
+      ],
+    },
+    {
+      timeframe: '3 months',
+      actions: [
+        'Recheck HbA1c for diabetes therapy response',
+        'Comprehensive review with nephrology',
+        'Escalate HTN/Lipid/Diabetes therapy if goals not met',
+      ],
+    },
+    {
+      timeframe: '6 months',
+      actions: [
+        'Recheck TSH with Free T4',
+        'Routine check of all risk factors (BP, lipids, A1c, smoking status)',
+      ],
+    },
+    {
+      timeframe: '12 months',
+      actions: [
+        'Annual comprehensive review of all targets and therapies',
+        'Compare progress against peer benchmarks for target achievement',
+      ],
+    },
+  ],
+
+  exports: {
+    ehr_note: `ASSESSMENT:
+Maria Santos is a 45-year-old woman with hysterectomy, actively smoking, with severely uncontrolled Stage 2 hypertension (157/113), profound dyslipidemia (LDL 186, Non-HDL 244, TG 289), new Type 2 Diabetes (untreated), and Stage 4 CKD (eGFR 26 — catastrophic decline from 85 in 4 months). Nari AI\u2122 Enhanced Risk Score: 18.7% 5-year risk (High Risk), vs PCE estimate of 5.2% (Borderline).
+
+CRITICAL FINDING: eGFR trajectory shows decline from 85 to 26 mL/min in 4 months — medical emergency requiring urgent nephrology referral and STAT labs today.
+
+PLAN:
+1. HYPERTENSION: Discontinue HCTZ (ineffective at eGFR 26). Increase valsartan 80\u2192160mg. Start amlodipine 5mg. Target BP <130/80. Recheck Cr/K+ in 7-10 days.
+2. LIPID: Switch atorvastatin 20mg to rosuvastatin 20mg. Add ezetimibe 10mg. Target LDL <70. Recheck lipids 6-8 weeks.
+3. SMOKING: Prescribe varenicline 1mg BID. Quitline referral. Follow-up 2-4 weeks.
+4. KIDNEY: STAT labs today (Cr, BUN, K+, UA). URGENT nephrology referral (days, not weeks). Avoid NSAIDs.
+5. DIABETES: Order HbA1c today. Start semaglutide 0.25mg weekly. Consider SGLT2i after nephrology clearance. Recheck HbA1c 3 months.
+
+HRT absolutely contraindicated (active smoking + uncontrolled HTN).
+
+Rationale: Treatment plan informed by trajectory analysis and peer cohort evidence from 2,317 similar women (Mayo Clinic longitudinal dataset). Peer data shows 67.1% stabilize risk profile with aggressive intervention vs 28.7% who progress to higher-risk state without.`,
+
+    patient_summary: `Dear Maria,
+
+After a thorough review of your health records and advanced risk assessment, I want to share some important findings and a plan to protect your health.
+
+Our advanced Nari AI\u2122 assessment found that your cardiovascular risk is significantly higher than standard screening tools suggest \u2014 18.7% compared to the 5.2% that standard tools estimate. This is because standard tools miss the rapid changes happening in your kidney function, the interaction between your blood pressure, cholesterol, and diabetes, and the impact of smoking on your overall risk.
+
+We need to take action on several fronts right away:
+
+1. Your blood pressure medication needs to be adjusted \u2014 one of your current medications (HCTZ) isn\u2019t effective for you anymore, so we\u2019re stopping it and adjusting your other medications.
+2. Your cholesterol medication needs to be changed to a more effective option, and we\u2019re adding a second medication to help.
+3. We strongly recommend starting a smoking cessation program with medication support.
+4. We need to check your kidney function urgently \u2014 there\u2019s been a significant change that requires immediate attention and a specialist referral.
+5. We need to check and manage your blood sugar with a new medication.
+
+Among thousands of women in a similar situation, those who took aggressive action like what we\u2019re recommending saw their risk stabilize in 67% of cases.
+
+Please don\u2019t hesitate to reach out with questions. Acting now is critical.
+
+Best regards,
+Dr. Mark Dente`,
+
+    evidence_brief: `NARI AI\u2122 EVIDENCE BRIEF
+Patient: Maria Santos | Date: January 2026
+
+Risk Assessment:
+- Nari AI\u2122 5-year CV risk: 18.7% (High Risk)
+- PCE 5-year CV risk: 5.2% (Borderline)
+
+Key Risk Drivers (SHAP decomposition, 152,184 women):
+1. Hypertension (Disease): SHAP -1.08 \u2014 BP 157/113, 23mo uncontrolled
+2. Hypertension Treatment: SHAP -0.45 \u2014 HCTZ + ARB inadequate at eGFR 26
+3. Lipid Metabolism (Disease): SHAP -0.43 \u2014 LDL 186, TG 289, HDL 46
+4. Smoking: SHAP -0.33 \u2014 Active smoker, 25 months, zero intervention
+5. Lipid Treatment: SHAP -0.24 \u2014 Atorvastatin 20mg \u00d7 23mo, LDL still 186
+6. Kidney Function: SHAP -0.04 \u2014 eGFR 26 (was 85 four months ago)
+7. Diabetes Treatment: SHAP -0.004 \u2014 T2D 2mo, untreated
+
+Phenotype: Dyslipidemia, Treated (C10, N=5,763, 5yr MACE 4.97%)
+Temporal State: Moderate-Risk B, Actively Managed (N=533, MACE 4.7%)
+
+Critical Findings:
+- HCTZ must be discontinued (ineffective at eGFR 26)
+- Atorvastatin 20mg unchanged for 23 months despite LDL 186 (therapeutic inertia)
+- eGFR catastrophic decline 85\u219226 in 4 months (medical emergency)
+- Smoking documented 25 months / 6 encounters with zero intervention
+- HRT absolutely contraindicated (active smoking + uncontrolled HTN)
+
+Trajectory Outlook:
+- Without intervention: 28.7% progress to higher risk within 12mo
+- With aggressive management: 67.1% stabilize risk profile
+
+Data Source: Mayo Clinic longitudinal EHR, 152,184 women. Peer group N=2,317.
+Note: Peer cohort outcomes are observational. Clinical judgment remains essential.`,
+  },
+};
+
 // Screen 2 — Analysis Animation data
 // All values grounded in docs/v1-v2-annotation-patient3.md and docs/clinical-decision-prompt.md
 const maxAbsShap = 1.5287;
