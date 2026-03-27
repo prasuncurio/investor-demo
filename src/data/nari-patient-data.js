@@ -218,3 +218,53 @@ export const carePlanData = {
     evidence_brief: "NARI AI\u2122 EVIDENCE BRIEF\nPatient: Maria Santos | Date: January 2026\n\nRisk Assessment:\n- Nari AI\u2122 Enhanced 5-year CV risk: 18.7% (High Risk)\n- PCE 5-year CV risk: 5.2% (Borderline)\n\nTop Risk Drivers (SHAP values from AI model, 152,184 women):\n1. Hypertension (Disease): SHAP -1.08 — BP 157/113, 23mo uncontrolled\n2. Hypertension Treatment: SHAP -0.45 — HCTZ + ARB inadequate\n3. Lipid Metabolism (Disease): SHAP -0.43 — LDL 186, TG 289, HDL 46\n4. Smoking: SHAP -0.33 — Active smoker, 25 months\n5. Lipid Treatment: SHAP -0.24 — Atorvastatin 20mg \u00d7 23mo, LDL still 186\n6. Kidney Function: SHAP -0.04 — eGFR 26 (was 85 four months ago)\n7. Diabetes Treatment: SHAP -0.004 — T2D 2mo, untreated\n\nPhenotype: Dyslipidemia, Treated (N=5,763, 5yr MACE 4.97%)\nTemporal State: Moderate-Risk B, Actively Managed (N=533, MACE 4.7%)\n\nTrajectory Outlook:\n- Without intervention: 28.7% progress to higher risk within 12mo\n- With aggressive management: 67.1% stabilize risk profile",
   },
 };
+
+// Screen 2 — Analysis Animation data
+// All values grounded in docs/v1-v2-annotation-patient3.md and docs/clinical-decision-prompt.md
+const maxAbsShap = 1.5287;
+export const screen2AnimationData = {
+  riskFactors: riskScoreData.shap_factors.map((f) => ({
+    ...f,
+    absShap: Math.abs(f.shap),
+    barPct: Math.max(3, (Math.abs(f.shap) / maxAbsShap) * 100),
+    displayShap: Math.abs(f.shap).toFixed(2),
+  })),
+
+  cohortFunnel: [
+    {
+      label: "Total Population",
+      sublabel: "Mayo Clinic Women's CV Dataset",
+      count: cohortData.total_population,
+      barPct: 100,
+    },
+    {
+      label: "C10: Dyslipidemia, Treated",
+      sublabel: "Phenotype match",
+      count: cohortData.static_phenotype.n,
+      barPct: parseFloat(((cohortData.static_phenotype.n / cohortData.total_population) * 100).toFixed(1)),
+    },
+    {
+      label: "Moderate-Risk B (Actively Managed)",
+      sublabel: "Risk cluster",
+      count: cohortData.temporal_state.n,
+      barPct: Math.max(2, parseFloat(((cohortData.temporal_state.n / cohortData.total_population) * 100).toFixed(2))),
+    },
+  ],
+
+  maceRate: cohortData.temporal_state.mace_rate,
+
+  carePlanSteps: [
+    "Reading 533 treatment patterns...",
+    "Analyzing intervention outcomes...",
+    "Detecting care gaps and therapeutic inertia...",
+    "Cross-referencing AHA/ACC/KDIGO guidelines...",
+    "Synthesizing personalized recommendations...",
+  ],
+
+  timing: {
+    phase1Duration: 2500,
+    phase2Duration: 3500,
+    phase3Duration: 2500,
+    autoAdvanceDelay: 800,
+  },
+};

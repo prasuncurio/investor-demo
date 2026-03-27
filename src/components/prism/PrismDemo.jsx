@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import NavigationBar from '@/components/NavigationBar';
 import PatientChart from './PatientChart';
-import BlindSpot from './BlindSpot';
+import AnalysisAnimation from './AnalysisAnimation';
 import HerTrajectory from './HerTrajectory';
 import PatientsLikeHer from './PatientsLikeHer';
 import ThePlan from './ThePlan';
@@ -61,7 +61,7 @@ export default function PrismDemo() {
       case 1:
         return <PatientChart onNextScreen={handleNextScreen} />;
       case 2:
-        return <BlindSpot onNextScreen={handleNextScreen} />;
+        return <AnalysisAnimation onNextScreen={handleNextScreen} />;
       case 3:
         return <HerTrajectory onGoToScreen={handleGoToScreen} />;
       case 4:
